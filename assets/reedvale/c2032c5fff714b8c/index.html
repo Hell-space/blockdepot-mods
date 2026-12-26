@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#15483c">
+<title>禾岸镇 · 上手与实景</title>
+<link rel="icon" href="images/icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--back:#ebe0c4;--paper:#fff3d6;--fg:#322918;--green:#124a40;--muted:#6a5a40;--accent:#993d19;--hint:#6f5330;--line:#ba9659;--ink:#133d36;--light:#ffe2a0;--grain:url('images/vellum.png');--sky:url('images/valley.png');--trans:#61431d11}
+body.night{--back:#14232a;--paper:#24373a;--fg:#ffeccb;--green:#90dec5;--muted:#c4c9b6;--accent:#ffba70;--hint:#eac79b;--line:#8f7e59;--ink:#132634;--light:#ffe6a8;--sky:url('images/twilight.png');--trans:#ffffff0c}
+body{margin:0;color:var(--fg);background-color:var(--back);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html{scroll-padding-top:16px}
+a{color:inherit;text-underline-offset:.3em}
+button,input,summary{font:inherit;cursor:pointer}
+button{color:inherit;border:0;background:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e48931;outline-offset:3px}
+img,video{display:block;width:100%;height:auto}
+p,h1,h2,h3,figure{margin:0}
+svg.sheet{position:absolute;width:0;height:0;overflow:hidden}
+main{max-width:1264px;margin:0 auto;box-shadow:0 0 20px #37220e17;background:var(--paper);position:relative;isolation:isolate}
+main:before{position:absolute;inset:0;content:"";background-image:var(--grain);image-rendering:pixelated;opacity:.22;pointer-events:none;z-index:-1}
+header{background:var(--ink);color:#ffedc6;border-bottom:3px solid #b28a4c}
+nav{display:flex;gap:1.5em;align-items:center;max-width:1264px;margin:auto;padding:13px 4%;font-size:.93rem}
+nav a{text-decoration:none;white-space:nowrap}
+nav a:hover{color:#fff;text-decoration:underline}
+.brand{display:flex;align-items:center;gap:.75em;font-weight:800;letter-spacing:.08em;margin-right:auto}
+.brand img{width:38px;image-rendering:pixelated}
+#dusk{display:flex;align-items:center;color:#ffdf96;gap:.4em;white-space:nowrap;padding:4px 0}
+.signet{background:url('images/signets.png') 0 0 / 300% 500%;image-rendering:pixelated;width:32px;height:32px;flex-shrink:0;display:inline-block;vertical-align:middle}
+#dusk .signet{background-position:50% 25%}
+.night #dusk .signet{background-position:0% 25%}
+.mast{min-height:194px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background-color:#1f493a;background-image:var(--sky);background-size:100% auto;background-repeat:no-repeat;background-position:center bottom;image-rendering:pixelated;color:#fff1b7;text-shadow:1px 2px #212f28;padding:32px 4.65% 16px;border-bottom:4px double #b79152}
+.night .mast{background-color:#223140}
+h1{font-family:"STZhongsong","Songti SC","SimSun",serif;font-size:clamp(40px,4.25vw,60px);line-height:1.13;letter-spacing:.16em;font-weight:900}
+.night main:before{opacity:.05;mix-blend-mode:luminosity}
+.mast small{color:#ffdd98;font:600 .72rem/1.3 Georgia,serif;letter-spacing:.25em}
+section{margin-inline:4.65%;padding:42px 0;border-top:1px solid var(--line)}
+#play{border:none;padding-top:32px}
+h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;line-height:1.35;font-weight:800;color:var(--green)}
+h2{font-size:clamp(1.58rem,2.2vw,2.25rem);margin-bottom:16px;letter-spacing:.025em}
+h3{font-size:1.28rem;margin:.2em 0 .5em}
+.subhead{display:flex;align-items:center;gap:.6em;margin-bottom:.7em;color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.11em}
+.dim,figcaption,small,.fine{color:var(--muted);font-size:.86rem}
+p+p{margin-top:.75em}
+p{overflow-wrap:anywhere}
+strong,b{color:var(--green)}
+.layout{display:grid;gap:3.5%;align-items:center;grid-template-columns:minmax(0,1.63fr) minmax(0,1fr)}
+.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.shot,video{outline:1px solid var(--line);outline-offset:3px;background:#172e2c;aspect-ratio:16/9;object-fit:contain}
+.shot{display:block;cursor:zoom-in;margin:4px 4px 13px;position:relative}
+.shot img{height:100%;width:100%;object-fit:contain}
+.shot:after{position:absolute;content:'↗';bottom:9px;right:9px;color:white;font:20px/31px Arial;text-align:center;width:31px;background:#071e1bc2;opacity:0}
+.shot:hover:after,.shot:focus-visible:after{opacity:1}
+figcaption{line-height:1.65}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:1.1em}
+.action{border:1px solid #b49b5c;background:var(--ink);color:#ffedbd;padding:.45em 1.14em;text-decoration:none;font-weight:700;box-shadow:inset 0 0 0 2px #ffffff12}
+.action:hover{background:#246757;color:white}
+.text-link{font-size:.92rem;font-weight:600;color:var(--accent)}
+.strip{display:flex;gap:15px;flex-wrap:wrap;margin-top:23px;border-top:1px dotted var(--line);padding-top:12px}
+.strip span{font-size:.84rem;color:var(--hint)}
+.strip strong{font-size:1.14rem;font-family:Georgia,serif;margin-right:.28em}
+.craft{margin-top:22px;display:grid;grid-template-columns:1fr 1.08fr;gap:5%;align-items:start}
+.recipe{display:flex;gap:clamp(14px,1.55vw,21px);align-items:center}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);width:min(12vw,160px);min-width:126px;border:3px solid #825c35;outline:1px solid #e1c38e;background:#886138;gap:2px;box-shadow:0 2px 0 #52391d}
+.grid i{aspect-ratio:1;display:grid;place-items:center;background:#c7a374;box-shadow:inset 2px 2px #ae875e,inset -2px -2px #eed7a9}
+.grid svg{width:80%;height:80%;shape-rendering:crispEdges;filter:drop-shadow(1px 2px 0 #65451c45)}
+.grid.small{width:min(8.2vw,106px);min-width:84px}
+h3 em{font:normal .8rem/1.5 "Microsoft YaHei UI",sans-serif;color:var(--accent);padding-left:4px}
+.recipe p{font-size:.92rem;line-height:1.7}
+#make .fine{margin-top:18px}
+kbd{display:inline-block;font:600 .83em/1.45 Consolas,"Microsoft YaHei UI",sans-serif;background:var(--trans);border:1px solid var(--line);border-bottom-width:2px;padding:.04em .4em;border-radius:3px}
+.steps,.menu{display:flex;gap:0;flex-wrap:wrap;margin:18px 0 24px;background:var(--trans);border-block:1px solid var(--line)}
+.steps button,.menu button{padding:.63em 1em;flex:1 0 auto;color:var(--green);font-weight:600;min-height:43px;font-size:.92em}
+.steps button:hover,.menu button:hover{background:var(--trans)}
+.steps button[aria-pressed=true],.menu button[aria-pressed=true]{background:var(--ink);color:#ffe6a6}
+ol{padding-left:1.55em;margin:.65em 0}
+li::marker{color:var(--accent);font-weight:bold}
+li+li{margin-top:.5em}
+.call{margin-top:1.2em;color:var(--hint);line-height:1.7;border-left:3px solid var(--line);padding:.42em 0 .42em 1em;font-size:.89em}
+.calc{margin-top:25px;border-block:3px double var(--line);background:var(--trans);padding:1.1em 1.6em}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.calc-top b{color:var(--accent);white-space:nowrap}
+input[type=range]{accent-color:#ae6c2b;width:100%;margin:12px 0 18px}
+.yield{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1em;margin-bottom:.66em}
+.yield div{line-height:1.6}
+.yield div+div{border-left:1px solid var(--line);padding-left:1em}
+.yield strong{font:700 1.8em/1.3 Georgia,serif;color:var(--green);margin-right:4px}
+.yield small{display:block}
+.index{display:grid;grid-template-columns:1fr 1fr;gap:16px 4%;margin:24px 0 0}
+.index h3{font-size:1.12em}
+.index p{font-size:.95em}
+video{margin:4px auto 13px;width:calc(100% - 8px)}
+.gallery{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.gallery .shot{margin:4px}
+.gallery figcaption{margin-top:12px}
+details{border-bottom:1px dotted var(--line);padding:.62em 0}
+summary{color:var(--green);font-weight:700;min-height:36px;line-height:2.15}
+details p{padding:.3em 0 .7em;color:var(--muted)}
+code{font:.94em Consolas,monospace;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#f0d5a2;display:flex;justify-content:space-between;gap:2em;align-items:center;padding:23px 4.65%;font-size:.86rem}
+footer a{white-space:nowrap}
+footer div{min-width:0}
+dialog{padding:0;max-width:96vw;max-height:96dvh;background:var(--ink);border:1px solid var(--line);color:var(--light)}
+dialog::backdrop{background:#071b1dea}
+dialog img{max-width:96vw;max-height:83dvh;object-fit:contain;width:auto;min-width:min(550px,92vw)}
+dialog form{display:flex;justify-content:space-between;padding:8px 15px;align-items:center;gap:1em;font-size:14px}
+dialog button{background:#fff1cd;color:#183e35;font-weight:bold;white-space:nowrap;padding:4px 13px}
+@media(max-width:980px){
+body{font-size:15px}
+.mast{background-size:cover;background-position:44% center;min-height:173px}
+nav{gap:.95em}
+.layout,.flip{grid-template-columns:1fr 1fr;gap:26px}
+.recipe{align-items:start;flex-direction:column}
+.grid.small{width:126px}
+}
+@media(max-width:760px){
+.mast{min-height:146px;background-position:38% center}
+.mast h1{font-size:40px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px 12px;justify-items:center;padding:10px 4%}
+.brand{grid-column:1/5;justify-self:start}
+nav a:not(.brand){grid-row:2}
+#dusk{grid-row:1;grid-column:5}
+.layout,.flip{grid-template-columns:1fr;gap:20px}
+#play .copy{order:-1}
+#play,#make,section{padding:26px 0}
+.strip{display:none}
+.actions{margin-top:.75em}
+.craft,.index{grid-template-columns:1fr;gap:22px}
+.recipe{align-items:center;flex-direction:row}
+.grid.small{width:86px;margin-inline:20px}
+.gallery{grid-template-columns:1fr 1fr;gap:19px 14px}
+.steps button,.menu button{flex-basis:33.333%;font-size:.93em;padding:.55em .25em}
+.calc{padding:.85em .6em}
+.yield{gap:.55em;font-size:.9em}
+.yield div+div{padding-left:.5em}
+footer{flex-direction:column;align-items:start;gap:.7em}
+}
+@media(max-width:420px){.gallery{grid-template-columns:1fr}.mast{background-position:32% center}.recipe .grid{min-width:106px}.recipe .grid.small{min-width:74px;width:74px;margin-inline:16px}nav{font-size:.86rem}h1{text-shadow:2px 2px 0 #154335}}
+@media print{nav,dialog,video,.actions,.steps,.menu,.calc input{display:none}section,figure,.recipe,.calc{break-inside:avoid}main{box-shadow:none}.mast{background:transparent;text-shadow:none;color:black}}
+.journey{display:grid;grid-template-columns:minmax(300px,.87fr) minmax(0,1.35fr);gap:4%;align-items:center}
+#plats{container-type:inline-size;width:100%;max-width:460px;margin:0 auto 12px;aspect-ratio:1;position:relative;border:1px solid var(--line);background-color:var(--trans);background-image:linear-gradient(to right,var(--trans) 1px,transparent 1px),linear-gradient(to bottom,var(--trans) 1px,transparent 1px);background-size:4.1666667% 4.1666667%}
+#plats:before,#plats:after{content:'';position:absolute;inset:50% 0 auto;border-top:1px dashed var(--line);pointer-events:none}
+#plats:after{inset:0 auto 0 50%;border-top:none;border-left:1px dashed var(--line)}
+#plats button,#plats .origin{position:absolute;transform:translate(-50%,-50%);z-index:1;line-height:1.2;text-align:center}
+#plats button{padding:0;color:var(--fg);width:21%;height:21%;font-size:clamp(12px,1.1vw,15px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+#plats button i{display:block;width:min(14cqw,56px);aspect-ratio:1;background:url('images/ink.png') no-repeat;background-size:800% 400%;image-rendering:pixelated;flex-shrink:1;min-height:0}
+#plats button.future{color:var(--muted)}
+#plats button.future i{filter:grayscale(1);opacity:.5}
+#plats button:hover{background:var(--trans)}
+#plats button[aria-pressed=true]{background:var(--ink);box-shadow:inset 0 0 0 2px var(--line);color:#fff1b7;font-weight:700}
+#plats .origin{top:50%;left:50%;border:1px solid var(--line);background:var(--paper);color:var(--accent);font-size:.86rem;font-weight:800;padding:.28em .5em}
+#plats .north{position:absolute;top:3%;right:6%;font-size:.83rem;font-weight:700;color:var(--hint)}
+#ranks{margin:0 0 17px}
+#ranks button{display:flex;flex-direction:column;align-items:center;padding-inline:.2em;font-size:.91rem;flex-basis:23%}
+#ranks span{font:1em/1.35 Georgia,serif;letter-spacing:.08em}
+#clock,#count,#stage{font-weight:700;color:var(--accent)}
+#stage{font-size:1.12em}
+#trend{display:block;overflow:visible;width:100%;height:102px;border-bottom:1px solid var(--line);margin:12px 0 1px}
+#trend path,#trend line{fill:none;stroke:var(--line);vector-effect:non-scaling-stroke}
+#trend #remaining{stroke:var(--green);stroke-width:2;stroke-linejoin:round}
+#trend #marker{stroke:var(--accent);stroke-width:2}
+#trend #wash{fill:var(--green);opacity:.12;stroke:none}
+#moment{margin:3px 0 12px;height:24px}
+#boats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0 0}
+#boats button{background:var(--trans);border:1px solid var(--line);color:var(--green);font-size:.88rem;padding:6px 2px;min-height:42px;font-weight:600}
+#boats button:hover{box-shadow:inset 0 0 0 1px var(--line)}
+#boats button[aria-pressed=true]{background:var(--ink);color:#ffedbd}
+#boats button span{font-family:Georgia,serif;letter-spacing:.04em;margin-left:.45em}
+@media(max-width:520px){#boats button span{display:block;margin:0}#boats button{font-size:.82rem}}
+#point{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#spot{display:block;font-size:.92rem;margin-top:6px;color:var(--hint)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;color:var(--muted);font-size:.86rem}
+.facts b{display:block;line-height:1.2;font:700 1.25rem/1.2 Georgia,serif}
+.explainer{margin-top:1.2em}
+#openings{margin-top:1.2em;border-top:1px dotted var(--line)}
+#openings table{width:100%;border-collapse:collapse;font-size:.92em}
+#openings th,#openings td{text-align:left;border-bottom:1px solid var(--trans);padding:8px 12px 8px 0}
+#openings th{color:var(--green);white-space:nowrap}
+#openings td:nth-child(2),#openings td:nth-child(3){color:var(--accent);font-weight:700;white-space:nowrap}
+@media(max-width:660px){#openings table,#openings tbody{display:block}#openings thead{display:none}#openings tr{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line);padding:9px 0}#openings th,#openings td{padding:0;border:0;white-space:initial}#openings td:last-child{grid-column:1/-1}#openings td:nth-child(2):before,#openings td:nth-child(3):before{color:var(--muted);display:block;font-size:.8rem;font-weight:400}#openings td:nth-child(2):before{content:"建城用时"}#openings td:nth-child(3):before{content:"最低口粮"}}
+@media(max-width:900px){.journey{grid-template-columns:minmax(265px,.93fr) minmax(0,1.14fr);gap:3%}#trend{height:78px}}
+@media(max-width:760px){.journey{grid-template-columns:minmax(0,1fr);gap:19px}#plats{max-width:340px}#ranks{margin-bottom:12px}.facts{font-size:.82rem}.facts b{font-size:1.14rem}#ranks button{font-size:.83rem}#plats button{font-size:clamp(11px,3.05vw,13px)}#point{font-size:.94rem}}
+#budget{margin-top:20px;border-block:1px dotted var(--line)}
+#budget summary{display:list-item}
+#blueprints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:5%;align-items:center;padding:18px 0 6px;border-top:1px dotted var(--line)}
+#blueprints .shot{margin:4px}
+#blueprints figcaption{font-size:.94rem;color:var(--fg)}
+#blueprints h3{margin:.25em 0}
+#floor{color:var(--accent);font-weight:700}
+#outputRate{color:var(--green);font-weight:700}
+#useFor{padding:6px 0 0;line-height:1.6}
+@media(max-width:700px){#blueprints{grid-template-columns:minmax(0,1fr);gap:14px}}
+#budget summary small{margin-left:.65em;font-weight:400}
+#budget .gridbook{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4%;margin:12px 0}
+#presets{margin:0 0 16px}
+#catalogue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#catalogue button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(.82rem,1.2vw,1rem);line-height:1.5;background:var(--trans);padding:7px 2px;border:1px solid transparent;position:relative}
+#catalogue button:hover{border-color:var(--line)}
+#catalogue button[aria-pressed=true]{background:var(--ink);border-color:var(--line);color:#ffe9af}
+#catalogue button:after{content:attr(data-count);color:var(--accent);font-size:.85em;font-weight:700;position:absolute;right:6%;top:3%}
+#catalogue button[aria-pressed=true]:after{color:var(--light)}
+#catalogue i{display:block;width:clamp(32px,4vw,52px);aspect-ratio:1;background:url('images/ink.png') no-repeat;background-size:800% 400%;image-rendering:pixelated}
+#drafts{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#drafts label{font-size:.87em;font-weight:700;color:var(--green)}
+#drafts .price{color:var(--hint);font-size:.84rem}
+.qty{display:grid;grid-template-columns:41px 1fr 41px;line-height:2.4;align-items:center;text-align:center;background:var(--trans);margin:4px 0}
+.qty button{color:var(--green);font:700 1.32rem/2 system-ui;background:var(--trans)}
+.qty button:hover:enabled{background:var(--ink);color:var(--light)}
+.qty button:disabled{opacity:.28;cursor:default}
+#account{border-block:3px double var(--line);padding-block:10px;align-self:start}
+#account table{width:100%;text-align:right;border-collapse:collapse;font-size:.95em}
+#account th,#account td{border-bottom:1px dotted var(--line);padding:6px 0}
+#account th:first-child{text-align:left}
+#account input{width:4.3em;max-width:100%;background:var(--trans);border:1px solid var(--line);font-size:1rem;text-align:center;color:var(--fg);appearance:textfield}
+#account input::-webkit-inner-spin-button{appearance:none}
+#account td:last-child{color:var(--green);font-weight:700}
+#account td.need{color:var(--accent)}
+#account .byline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#initial{font-weight:700;color:var(--accent);font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+#account p{font-size:.91rem;line-height:1.75;padding-bottom:0}
+#planSummary{color:var(--green);margin-top:12px;line-height:1.55;font-weight:700}
+@media(max-width:950px){#budget .gridbook{gap:18px;grid-template-columns:minmax(0,1fr)}#catalogue{grid-template-columns:repeat(6,1fr)}#catalogue i{width:42px}#drafts{gap:4%}}
+@media(max-width:629px){#catalogue{grid-template-columns:repeat(4,minmax(0,1fr))}#presets{display:grid;grid-template-columns:repeat(2,1fr)}#catalogue button{font-size:clamp(.73rem,3.2vw,.92rem)}#budget summary small{display:block;margin:0}#catalogue i{width:34px}#drafts .price{font-size:.77rem}#drafts label{font-size:.82rem}#catalogue button:after{right:.18em;font-size:11px}}
+#freight{margin-top:1.4rem;border-top:1px dotted var(--line)}
+#freight summary small{font-weight:400;color:var(--muted)}
+.freight-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:5%;align-items:center;padding-top:1rem}
+#ports,#sailed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#ports button,#sailed button{border:1px solid var(--line);font-weight:600;color:var(--green);font-size:.92em;padding:5px 1px;min-height:42px}
+#ports button[aria-pressed=true],#sailed button[aria-pressed=true]{background:var(--ink);color:#ffedbd}
+#ports button:hover,#sailed button:hover{box-shadow:inset 0 0 0 1px var(--line)}
+#partnership{font-size:.94em;color:var(--hint);padding:10px 0 19px}
+.freight-left label{margin-top:1.3em;font-size:.96em}
+#freight-note{padding:14px 18px;background:var(--trans);border-block:3px double var(--line)}
+#freight-note strong{color:var(--green)}
+#flotilla{width:132px;max-width:40%;color:var(--accent)}
+#flotilla .away{opacity:.27}
+#freight table{border-collapse:collapse;text-align:right;width:100%;font-size:.95em;margin:10px 0}
+#freight table th,#freight td{border-bottom:1px dotted var(--line);padding:5px 0}
+#freight th:first-child{text-align:left}
+#freight td:last-child{color:var(--green);font-weight:700}
+#mealFloor{font-size:.93em;line-height:1.7;color:var(--accent);padding:0}
+#freight .fine{padding-top:1em}
+@media(max-width:800px){.freight-spread{grid-template-columns:minmax(0,1fr);gap:5px}#freight-note{padding:12px}#freight summary small{display:block;line-height:1.5}#ports button,#sailed button{font-size:.86em}}
+</style>
+<body>
+<svg class="sheet" aria-hidden="true" viewBox="0 0 16 16">
+<symbol id="wood" viewBox="0 0 16 16"><path fill="#613820" d="M1 2h14v12H1z"/><path fill="#e1a95e" d="M2 3h8v2H2zm9 0h3v2h-3zM2 6h3v3H2zm4 0h8v3H6zm-4 4h7v3H2zm8 0h4v3h-4z"/><path fill="#fcd484" d="M2 3h7v1H2zm5 3h7v1H7zm-4 4h4v1H3z"/><path fill="#b5743c" d="M3 7h1v1H3zm6 1h4v1H9zm-5 4h4v1H4zm7-1h2v1h-2z"/></symbol>
+<symbol id="flame" viewBox="0 0 16 16"><path fill="#5a371f" d="M6 6h4v9H6z"/><path fill="#ae6d3f" d="M7 7h2v7H7z"/><path fill="#b43b1a" d="M7 1h2v2h2v5H5V4h2z"/><path fill="#ff9822" d="M7 2h1v2h2v3H6V5h1z"/><path fill="#fff695" d="M7 5h2v3H7z"/></symbol>
+<symbol id="paper" viewBox="0 0 16 16"><path fill="#62442e" d="M3 1h8v1h2v13H3z"/><path fill="#fff8df" d="M4 2h6v2h2v10H4z"/><path fill="#c7b78a" d="M11 2h1v1h-1zM5 5h5v1H5zm0 2h6v1H5zm0 2h4v1H5z"/></symbol>
+<symbol id="chest" viewBox="0 0 16 16"><path fill="#452b20" d="M1 3h14v11H1z"/><path fill="#d98b36" d="M2 4h12v3H2zm0 4h12v5H2z"/><path fill="#ffc262" d="M2 4h12v1H2zM3 8h8v1H3z"/><path fill="#ac5c2d" d="M3 12h10v1H3z"/><path fill="#583319" d="M6 6h4v5H6z"/><path fill="#f0c882" d="M7 6h2v4H7z"/></symbol>
+<symbol id="copper" viewBox="0 0 16 16"><path fill="#693626" d="M1 8h1V6h2V5h2V4h7v1h2v6h-2v1h-2v1H1z"/><path fill="#ba5639" d="M2 9h8v3H2zm9-1h2V7h1v3h-2v1h-1z"/><path fill="#ffae79" d="M3 7h2V6h2V5h5v1h-1v1H9v1H3z"/><path fill="#ffe0b0" d="M3 7h5v1H3z"/></symbol>
+<symbol id="stick" viewBox="0 0 16 16"><path fill="#694124" d="M2 12h2v-2h2V8h2V6h2V4h2V2h3v3h-2v2h-2v2H9v2H7v2H5v2H2z"/><path fill="#e6ad61" d="M3 12h1v2H3zm2-2h1v2H5zm2-2h1v2H7zm2-2h1v2H9zm2-2h1v2h-1zm2-2h1v2h-1z"/></symbol>
+</svg>
+<header id="top"><nav aria-label="册页">
+<a href="#top" class="brand"><img src="images/icon.png" alt="">禾岸镇 · 随身手记</a>
+<a href="#make">合成</a><a href="#place">选址</a><a href="#food">口粮</a><a href="#book">经营</a><a href="#streets">实景</a>
+<button id="dusk" type="button" aria-pressed="false"><i class="signet"></i><span>夜读</span></button>
+</nav></header>
+<main>
+<div class="mast"><h1>禾岸镇</h1><small>REEDVALE　 /　1.0.0</small></div>
+<section id="play" class="layout">
+<figure>
+<a class="shot" href="images/shore-02.webp"><img src="images/shore-02.webp" id="cover" alt="临水而建的禾岸镇，镇中麦田与磨坊相邻，木桥通向对岸"></a>
+<figcaption>河湾样镇。桥、码头、河道和樱树是演示场景的布景，开局由你决定镇址和街区。</figcaption>
+</figure>
+<div class="copy"><div class="subhead">MINECRAFT JAVA　/　1.20.1</div>
+<h2>先让四个人吃上饭</h2>
+<p>收下的麦子由脚夫送进磨坊，磨成粉，再送去烤坊做面包。仓里缺粮时，先沿路走一趟，看看货停在了哪一站。</p>
+<div class="actions"><a class="action" href="#make">摆下第一张镇务桌 ↓</a><a class="text-link" href="#streets">看 13 秒实机短片</a><a class="text-link" href="quickstart.png" download="禾岸镇-开荒速查.png">保存开荒速查卡</a><a class="text-link" href="../../../mods/reedvale.html">下载模组</a></div>
+<div class="strip"><span><strong>12</strong>种建筑</span><span><strong>24</strong>位镇民</span><span><strong>32</strong>处地块</span></div>
+</div></section>
+<section id="make">
+<div class="subhead"><i class="signet" style="background-position:50% 0%"></i>一　/　立镇</div>
+<h2>带上纸、木板和一只箱子</h2>
+<p>使用 <strong>Java 17、Minecraft 1.20.1、Forge 47.4.29</strong>。退出游戏，将 <code>reedvale-forge-1.20.1-1.0.0.jar</code> 放进该实例的 <code>mods</code> 目录。无额外前置。联机时服务端和每名玩家都装同一版。首次用在旧世界前，建议备份存档。</p>
+<div class="craft">
+<div class="recipe">
+<div class="grid" style="--cols:3" role="img" aria-label="第一行留空、纸、火把，第二行木板、箱子、木板，第三行木板、留空、木板">
+<i></i><i><svg><use href="#paper"/></svg></i><i><svg><use href="#flame"/></svg></i>
+<i><svg><use href="#wood"/></svg></i><i><svg><use href="#chest"/></svg></i><i><svg><use href="#wood"/></svg></i>
+<i><svg><use href="#wood"/></svg></i><i></i><i><svg><use href="#wood"/></svg></i></div>
+<div><h3>镇务桌 <em>3 × 3</em></h3><p>获得箱子解锁配方。任意木板 4 块，箱子、纸、火把各 1。<br>在主世界找一片开阔地。摆好桌子，右键翻开手账。</p></div></div>
+<div class="recipe"><div class="grid small" style="--cols:2" role="img" aria-label="铜锭在右上，木棍在左下">
+<i></i><i><svg><use href="#copper"/></svg></i><i><svg><use href="#stick"/></svg></i><i></i></div>
+<div><h3>测绘杆 <em>2 × 2 · 可选</em></h3><p>获得铜锭解锁配方。右上铜锭，左下木棍。持杆右键镇务桌绑定，主手持杆看近况，在桌子 96 格内右键查账。瞄准工坊，潜行右键直达该页。</p></div></div>
+</div>
+<p class="fine">想给小镇起名，就在铁砧上给一张纸改名。领主持纸潜行右键镇务桌，镇名可用 1 至 8 个字。</p>
+</section>
+
+<section id="place">
+<div class="subhead"><i class="signet" style="background-position:0% 75%"></i>二　/　找地</div>
+<h2>让麦田的入口朝着来路</h2>
+<div class="steps" id="steps" aria-label="施工实景">
+<button aria-pressed="true" data-img="02-pinned" data-alt="选址预览的彩色网格与入口方向">选址</button>
+<button aria-pressed="false" data-img="03-confirmation" data-alt="带有橙色整地提示的二次确认">确认整地</button>
+<button aria-pressed="false" data-img="01-site" data-alt="普通世界河边的天然起伏草地">天然草地</button>
+<button aria-pressed="false" data-img="02-build" data-alt="河岸立起了镇务桌，雨中开工">开工</button>
+<button aria-pressed="false" data-img="03-crop" data-alt="天然草地里已经落成的麦田与木拱门">落成</button>
+<button aria-pressed="false" data-img="01-aim" data-alt="持杆瞄准麦田，看到开工进度和驻点">查进度</button>
+</div>
+<div class="layout flip">
+<div><ol>
+<li>在手账按 <kbd>B</kbd>，选「长畦麦田」，点「前往选址」。以桌为中心，营建半径 64 格。</li>
+<li>看向 23 格内的地面。<strong>潜行左键</strong>在附近自动找地并固定图纸，再按解锁。左键旋转，红格提示障碍。</li>
+<li>蓝格会填平浅坑，橙格需清除野花或一层表土。右键立桩。有橙格时，先核对提示，再松开右键并重新按下确认。潜行右键取消。</li>
+</ol>
+<div class="call">门外留一格路，头顶留两格高。开工前按 <kbd>V</kbd> 选地块可撤回一级图纸，全额退料。开工后解除登记，已放的方块留下，建材不退。</div></div>
+<figure><a class="shot" href="images/02-pinned.webp"><img id="stepImage" loading="lazy" src="images/02-pinned.webp" alt="选址预览的彩色网格与入口方向"></a>
+<figcaption id="stepCaption" aria-live="polite">选址预览的彩色网格与入口方向。点图可放大。</figcaption></figure>
+</div>
+<details id="budget"><summary>图纸与筹料单　<small>查看 12 种落成实景，试算还差多少料。</small></summary>
+<div class="gridbook">
+<div>
+<div class="menu" id="presets" aria-label="套用规划"><button type="button">开荒四处</button><button type="button">接通面包</button><button type="button">十人样镇</button><button type="button">清空规划</button></div>
+<div id="catalogue" role="group" aria-label="选择图纸"></div>
+<div id="drafts">
+<div><label for="newCount">新建 <span id="draftTitle"></span></label><div class="qty"><button id="removeNew" aria-label="减少新建">−</button><output id="newCount"></output><button id="addNew" aria-label="增加新建">+</button></div><div class="price" id="priceNew"></div></div>
+<div><label for="expCount">其中扩建</label><div class="qty"><button id="removeExp" aria-label="减少扩建">−</button><output id="expCount"></output><button id="addExp" aria-label="增加扩建">+</button></div><div class="price" id="priceExp"></div></div>
+</div>
+<small id="stageAdvice"></small>
+</div>
+<div id="account">
+<div class="byline"><h3>筹料单</h3><button type="button" id="initial">恢复初始库存</button></div>
+<div aria-live="polite" aria-atomic="true">
+<table><thead><tr><th>建材</th><th>库存</th><th>合计用料</th><th>余缺</th></tr></thead>
+<tbody id="buyList"></tbody></table>
+<div id="planSummary"></div>
+<p id="nextBatch"></p>
+</div>
+<p>点图纸调数量，库存可改。图纸角标为新建总数，扩建选自这些建筑，另计二期费用。规划按最多 32 处计算。不含生产、招募和商船的收支。</p>
+</div></div>
+<figure id="blueprints">
+<a class="shot" id="sampleLink" href="images/03-field.webp"><img id="sample" loading="lazy" src="images/03-field.webp" alt="长畦麦田的二期实景"></a>
+<figcaption aria-live="polite"><small id="floor"></small><h3 id="shopTitle"></h3><div id="outputRate"></div><p id="useFor"></p></figcaption>
+</figure>
+</details>
+</section>
+<section id="food">
+<div class="subhead"><i class="signet" style="background-position:100% 50%"></i>三　/　口粮</div>
+<h2>三份麦粒能做几餐？</h2>
+<p class="dim" style="margin-bottom:1em">算一算每批小麦能做几餐，也可以直接看<a class="text-link" href="#founding">开荒地图和口粮曲线 ↓</a></p>
+<div class="layout flip">
+<figure><a class="shot" href="images/08-loaves-1.webp"><img src="images/08-loaves-1.webp" loading="lazy" alt="脚夫抱着刚出炉的面包走过街口"></a>
+<figcaption>脚夫手中是正在运送的货物。工坊彼此靠近，能省下往返仓库的脚程。</figcaption></figure>
+<div><p>缺粮时，<strong>3 份麦粒</strong>能直接煮成 3 餐粥。磨坊把它们磨成 4 份面粉，烤坊再用 1 份木料做成 3 个面包，共 6 餐。酒馆每次用 2 个面包和 1 份香草炖出 2 锅热餐，共 6 餐。</p>
+<div class="calc"><div class="calc-top"><label for="batches">试算制粉批次</label><b id="amount">2 批 · 6 麦粒</b></div>
+<input type="range" id="batches" min="1" max="16" value="2" step="1">
+<div class="yield" role="status" aria-live="polite">
+<div><small>直接煮粥</small><strong id="gruel">6</strong>餐</div>
+<div><small>全做面包</small><strong id="loaves">12</strong>餐</div>
+<div><small>再送酒馆</small><strong id="dinner">18</strong>餐</div>
+</div><p class="fine" id="cost">需要 2 木料、3 香草。酒馆做 6 锅热餐。</p>
+</div>
+<p class="fine" style="margin-top:10px">按整批配方估算，剩下的面包也算入口粮。试算只看配方，实际产量还受留存、运力与工时影响。</p></div>
+</div>
+<div class="index">
+<div><h3>新埠　/　先留足建材</h3><p>先建麦田、林场、石场，再留出 20 木料和 8 石料建民居。民居、麦田和任一其他类别同时运作，就能升为小村。</p></div>
+<div><h3>小村　/　接通烤坊</h3><p>把磨坊和烤坊接在田边。招募到 6 人，两坊建成并在营，就能升为集镇。至少留一人轮值，忙时能补上脚夫的空缺。</p></div>
+<div><h3>集镇　/　签第一条河盟</h3><p>渡口集市开张，再派一位掌柜。备齐留存以外的货和铜币。运粮后，每人还要有一餐。每船至少等 90 秒，每趟都要营业。发满 3 船，奖励永久生效。</p></div>
+<div><h3>丰裕之城　/　最后五个条件</h3><p>保持 9 类建筑运作，其中至少 2 座已扩建。有 10 名镇民，交付 3 单商队委托，结成 1 个河盟。晋升后全城基础工速加 10 点。</p></div>
+</div>
+<details id="freight">
+<summary>河盟装船单　<small>选邻镇，算算还要备多少货。</small></summary>
+<div class="freight-spread">
+<div class="freight-left">
+<div id="ports" role="group" aria-label="挑选河盟"></div>
+<p id="partnership"></p>
+<div id="sailed" role="group" aria-label="已经发出的船数"><button type="button">还没发船</button><button type="button">已发 1 船</button><button type="button">已发 2 船</button></div>
+<label for="mouths" class="calc-top">镇里有多少人？<b id="headcount">10 人</b></label>
+<input id="mouths" type="range" min="4" max="24" value="10" step="1">
+</div>
+<div id="freight-note" role="status" aria-live="polite" aria-atomic="true">
+<div class="calc-top">
+<strong id="cargoTitle"></strong>
+<svg id="flotilla" viewBox="0 0 104 20" shape-rendering="crispEdges" aria-hidden="true">
+<defs><g id="barge">
+<path fill="var(--green)" d="M2 18h25v1H2zm26 0h3v1h-3z"/>
+<path fill="currentColor" d="M0 12h31v2h-3v2h-2v1H5v-1H3v-2H0zM13 0h2v12h-2zm2 0h7v2h-7zM5 10h6v2H5z"/>
+<path fill="var(--line)" d="M16 3h2v1h2v2h2v2h2v3h-8zM7 8h4v1H7z"/>
+<path fill="var(--paper)" d="M20 13h3v1h-3zm-5 0h3v1h-3zm-5 0h3v1h-3z"/>
+</g></defs>
+<use href="#barge"/><use x="36" href="#barge"/><use x="72" href="#barge"/>
+</svg>
+</div>
+<table>
+<thead><tr><th scope="col">装船货单</th><th scope="col">每船</th><th id="leftToShip" scope="col"></th></tr></thead>
+<tbody id="cargoList"></tbody>
+</table>
+<p id="mealFloor"></p>
+</div>
+</div>
+<p class="fine">备货时先扣除仓廪留存。可以逐船补货。每次发船都要等至少 90 秒，掌柜也要营业一次。暂停保留趟数。续航会重新计时，掌柜也要再营业一次。</p>
+</details>
+</section>
+<section id="founding">
+<div class="subhead"><i class="signet" style="background-position:0 0"></i>附图　/　开荒实录</div>
+<h2>从第一畦麦子到第三艘商船</h2>
+<div class="journey">
+<figure>
+<div id="plats" role="group" aria-label="以镇务桌为中心的开荒地图"><span class="north">↑ 北</span><span class="origin">镇务桌</span></div>
+<figcaption>点地块，跳到下单后的第一个采样点。彩色图标表示已经下单，灰色表示尚未规划。上北下南，建筑中心相对桌子定位，图标大小仅作示意。</figcaption>
+</figure>
+<div>
+<div class="menu" id="ranks" aria-label="跳到升阶时刻"></div>
+<label for="moment" class="calc-top"><span>用时 <span id="clock"></span>　·　<span id="stage"></span></span><span id="count"></span></label>
+<svg id="trend" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="从开荒到建城后可用餐数的变化，拖动下方时间条可读数"><line x1="0" y1="50" x2="600" y2="50" stroke-dasharray="3 6"/><path id="wash"/><path id="remaining"/><line id="marker" y1="0" y2="100"/></svg>
+<input type="range" min="0" step="1" id="moment" aria-label="经营用时，每格十秒">
+<div class="facts">
+<span>镇民<b id="residents"></b></span><span>在营<b id="complete"></b></span><span>木料<b id="timber"></b></span><span>石料<b id="stone"></b></span>
+<span>送货趟数<b id="loads"></b></span><span>其中直送<b id="direct"></b></span><span>已交委托<b id="orders"></b></span><span>已发船<b id="ships"></b></span>
+</div>
+<div id="boats" role="group" aria-label="跳到每次发船后的库存记录"></div>
+<div id="point" aria-live="polite"><strong id="selectedSite"></strong><span id="spot"></span><p id="explain"></p></div>
+</div></div>
+<p class="fine explainer">这是一次在超平坦世界进行的生存模式实测。脚本每五秒尝试经营操作，使用初始物资，自然施工、生产和运输。上方曲线每十秒记录一次可用餐数，上面四个按钮标注实际升阶时间，底下三个按钮跳到发船后的第一条记录。手动游玩时，地形、行走距离、时令和分工都会影响节奏。</p>
+<details id="openings"><summary>想先盖民居，或把矿场放得远一点？</summary>
+<p>下面四种开局各试了六个种子，都没断粮。分散开采那组口粮最紧，脚夫来回走得久，适合给面包多留些库存。先盖民居时，记得为麦田留下 12 木料和 4 石料。</p>
+<table><thead><tr><th>开局</th><th>建城用时</th><th>最低口粮</th><th>顺序与派工</th></tr></thead><tbody><tr><th scope="row">田边连坊</th><td>26–28 分</td><td>18 餐</td><td>麦田、林场、石场、民居。街坊紧凑，派工均衡，先签白石驿。</td></tr><tr><th scope="row">先安家</th><td>31–34 分</td><td>8 餐</td><td>民居、麦田、石场、林场。派工选赶建，镇业选粮乡，先签青芦药圃。</td></tr><tr><th scope="row">分散开采</th><td>43–51 分</td><td>6 餐</td><td>林场、石场、麦田、民居。街坊拉开，用周转派工，走商埠路线，先签柳湾学舍。</td></tr><tr><th scope="row">两块麦田</th><td>35–41 分</td><td>12 餐</td><td>等三分钟再选址。麦田、民居、林场、石场后追加第二块田，镇业选粮乡。</td></tr></tbody></table>
+<p class="fine">这 24 局用同一版经营规则在模拟场地各跑了 80 分钟。工人按格移动，地面无障碍。表内用时取六局到达丰裕之城的范围，向外取整到分钟。最低口粮为各组最少的一次总仓可用餐数。几项安排同时变化，用来挑开局思路就好。</p></details>
+</section>
+<section id="book">
+<div class="subhead"><i class="signet" style="background-position:100% 0%"></i>四　/　经营</div>
+<h2>翻开手账，找出哪一环在等</h2>
+<div class="menu" id="pages" aria-label="手账示例">
+<button aria-pressed="true" data-img="01-balance" data-alt="仓廪的木料收支曲线">收支</button>
+<button aria-pressed="false" data-img="30-controls" data-alt="总览与升阶进度">总览</button>
+<button aria-pressed="false" data-img="28-staff" data-alt="居民名册与个人状态">居民</button>
+<button aria-pressed="false" data-img="02-forest" data-alt="选定青杉林场的建筑图纸">营建</button>
+<button aria-pressed="false" data-img="23-routes" data-alt="三条河盟航线的物资和奖励">河盟</button>
+<button aria-pressed="false" data-img="01-petition" data-alt="春耕时收到的试种田提议">议事</button>
+</div>
+<div class="layout">
+<figure><a class="shot" href="images/01-balance.webp"><img id="pageImage" loading="lazy" src="images/01-balance.webp" alt="仓廪的木料收支曲线"></a><figcaption id="pageCaption">仓廪的木料收支曲线。点图可放大。</figcaption></figure>
+<div>
+<div id="pageCopy" aria-live="polite">
+<article><h3>木料怎么越用越少？</h3><p>在「仓廪」点「收支」，看近 10 分钟的入仓、出仓和余量。这次示范先模拟了十分钟收支，又为新麦田支出 12 份木料。图中合计 183 份入仓、193 份出仓，木料净少 10 份。工坊之间的直送不经过总仓，另计趟数。</p><p>图中的小镇还没有林场，点「查看图纸」就能开建。已有林场时，先查是否停工或货满。连续两次缺料时，试试把「派工」改成「周转」。</p></article>
+<article hidden><h3>总览给出的下一步</h3><p>右键镇务桌，先看总览上的缺粮、危险和待修提示。点击未完成的升阶要求，可以直接翻到相关图纸或名册。</p><p>每 20 分钟有效经营算一天，每两天换季。秋日每批多收 2 麦粒，冬天每批少 1 麦粒，入冬前可以调高口粮目标。</p></article>
+<article hidden><h3>专职、轮值和驻点</h3><p>右键镇民就能看他的状态。专职只做一类工作，轮值会补其他岗位。在册建筑的「驻点」能让一位熟手优先照看一间工坊，本职工速加 10 点。手里的货送完才换岗。</p><p>声望达到 60 和 150，招募更便宜，新人也更熟练。床位不足时先修缮民居，再扩建。</p></article>
+<article hidden><h3>给拥堵的工地让路</h3><p>按 <kbd>V</kbd> 在登记册选中一处建筑，点「定位」找入口。先排除挡路的方块，再检查是否停工、缺料、处在模拟范围外。</p><p>领主可以在「镇令」开启踩径或铺石。路面随镇民脚步形成。改回「原貌」会停止新铺路，旧路仍会保留。</p></article>
+<article hidden><h3>把盈余送去哪里？</h3><p>白石驿能让脚夫一趟多带 6 份货。柳湾学舍帮助熟练工人提速。青芦药圃则能缓解饥饿。</p><p>一次只能开一条航线。运面包或热餐时，装船后要给每位镇民留一餐。暂停会保留趟数，续航后要重等 90 秒，掌柜也得再营业一次。</p></article>
+<article hidden><h3>春天，谁来学选种？</h3><p>可以花 3 麦粒，让来信者的农夫熟练度增加 12 点。也可以开换种会，给小镇增加 3 点声望。缺粮时值得再看一眼仓廪。</p><p>16 种议题随时令和镇况出现，参与的人选也会变。用 <kbd>J</kbd> 翻阅记事，看看先前的决定。</p></article>
+</div>
+<div class="call">手账里按 <kbd>1</kbd> 至 <kbd>7</kbd> 切页，<kbd>B</kbd> 查图纸，<kbd>V</kbd> 查工地，<kbd>J</kbd> 看记事。指向按钮看详情，<kbd>Esc</kbd> 返回。</div>
+</div>
+</div>
+</section>
+
+<section id="streets">
+<div class="subhead"><i class="signet" style="background-position:50% 100%"></i>五　/　走上街头</div>
+<h2>镇民的一天</h2>
+<div class="layout">
+<figure><video controls muted playsinline preload="none" poster="images/08-loaves-1.webp" src="day.mp4" aria-label="依次演示抱面包行走、耕种、劈柴、锻造和庆贺的无声游戏短片"></video>
+<figcaption><a href="day.mp4">打开视频文件</a>　·　1080p / 40 fps / 13 秒，无声。画面由实机渲染并安排动作和机位，采集帧率不代表游玩帧率。</figcaption></figure>
+<div>
+<h3>在街角等一趟送货</h3><p>脚夫抱着面包走来，农夫俯身照料麦苗，樵夫举斧，铁匠敲出火花。最后几秒，一群人在街边举手庆贺。</p>
+<p>入夜前留意哨塔。守望者能在 16 格内照看镇民，扩建后为 24 格。苦力怕和末影人仍要避开，记得给路口补光。</p>
+<div class="call">下方能看到几处工坊和镇民工作的实机画面。选址、工坊产出和居民动作来自模组，水边景观需要自行布置。</div>
+</div></div>
+<div class="gallery">
+<figure><a class="shot" href="images/shore-03.webp"><img loading="lazy" src="images/shore-03.webp" alt="磨坊的白帆和旁边挂旗的哨塔"></a><figcaption>风帆磨坊 · 看风帆缓缓转动</figcaption></figure>
+<figure><a class="shot" href="images/22-sow-2.webp"><img loading="lazy" src="images/22-sow-2.webp" alt="农夫俯身，锄尖落到泥土上"></a><figcaption>长畦麦田 · 每次收割后重新留苗</figcaption></figure>
+<figure><a class="shot" href="images/15-smith-3.webp"><img loading="lazy" src="images/15-smith-3.webp" alt="工匠抡锤打造工具"></a><figcaption>铜脊锻坊 · 铁矿和木料制成工具</figcaption></figure>
+<figure><a class="shot" href="images/23-garden-1.webp"><img loading="lazy" src="images/23-garden-1.webp" alt="园丁俯身照料一朵蓝花"></a><figcaption>园丁 · 香草能给热餐添味</figcaption></figure>
+<figure><a class="shot" href="images/25-ledger-2.webp"><img loading="lazy" src="images/25-ledger-2.webp" alt="掌柜翻着手里的账本"></a><figcaption>掌柜 · 营业时核对账目</figcaption></figure>
+<figure><a class="shot" href="images/36-festival-2.webp"><img loading="lazy" src="images/36-festival-2.webp" alt="镇民在街边举手庆祝"></a><figcaption>报喜 · 把双手举过头顶</figcaption></figure>
+<figure><a class="shot" href="images/shore-06.webp"><img loading="lazy" src="images/shore-06.webp" alt="遮阳棚下的集市摊位"></a><figcaption>渡口集市 · 掌柜为商船备货</figcaption></figure>
+<figure><a class="shot" href="images/shore-09.webp"><img loading="lazy" src="images/shore-09.webp" alt="黄昏时分的河滩和帆船"></a><figcaption>河边暮色 · 布景中的船与栈桥</figcaption></figure>
+<figure><a class="shot" href="images/shore-12.webp"><img loading="lazy" src="images/shore-12.webp" alt="入夜后木桥上的灯光"></a><figcaption>夜归 · 桥头的灯点起来了</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>遇到这些情况</h2>
+<details><summary>仓里见底，能从背包补给吗？</summary><p>拿原木、木板、石头、圆石、小麦、面包、粗铁或甜浆果，潜行右键镇务桌。一根原木折 4 份木料。带自定义数据的物品不会被收走。领主也可以在仓廪取走对应的实物。缺粮时，还没有集市也能在「商路 → 采购」买面包。</p></details>
+<details><summary>测绘杆怎样查单座工坊？</summary><p>先右键镇务桌绑定，<a href="images/01-glance.webp">主手拿起看全镇近况</a>。把准星移向 23 格内的工地，出现地块名称后，潜行右键<a href="images/02-plot.webp">查这处工地</a>。普通右键仍可查看全镇。</p></details>
+<details><summary>工坊有货，为什么没送走？</summary><p>看看有没有可用的脚夫或轮值镇民，仓库是否还有空间，工坊是否被停工。直送要求对应库存先达到留存量。麦粒和面包还需要仓中有每人两餐的余量。货物在途时，改派工种也要先把这一趟送完。</p></details>
+<details><summary>走远、退出游戏或收起桌子会怎样？</summary><p>领主离开主世界，或没有可以管理的玩家留在桌子 110 格内时，镇务暂停。桌子所在区块也需要在模拟范围内。走近工坊可恢复远处区块的作业。收起镇务桌会封存并关闭协作，在原坐标放回即可恢复。保留有登记建筑时不能把镇务桌移到别处。</p></details>
+<details><summary>联机时，谁能替我调度？</summary><p>默认只有领主能经营。开启协作后，附近符合条件的玩家都能调度人手、花费库存、安排施工和存入物资。请只在信任同伴时开启。提货、解约、修路授权、改名和权限管理仍由领主掌握。其他玩家可查阅手账。</p></details>
+<details><summary>镇民遇敌停工，货会丢吗？</summary><p>受惊的镇民会原地避险约 8 秒，携带的货物还在身上。先照亮街巷、清理敌怪。升为集镇后，建一座沿河哨塔，再安排守望者驻点。有人值守时，塔门周围 16 格内的镇民不会因附近的普通敌怪受惊，扩建后范围增至 24 格。守望者会避开苦力怕、末影人、僵尸村民和有名字的生物。</p></details>
+<details><summary>样镇里的河湾在哪里生成？</summary><p>你可以在任意合适的主世界平地起家，河盟也不要求贴水。演示世界布置了岸线、桥、树和船。游戏里通过镇务桌选择建筑与朝向，居民会逐块施工。河盟按营业进度、库存和发船时间结算。</p></details>
+</section>
+<footer><div>禾岸镇　·　1.0.0　 /　Forge 1.20.1　 /　<a href="../../../mods/reedvale.html">方块仓库</a><br><code>SHA-256　c2032c5fff714b8c8788ca8489b4d5ec6a1efff3973f9945817a74247d18260d</code></div><a href="#top">回到卷首 ↑</a></footer>
+</main>
+<dialog id="zoom" aria-label="实景大图"><img id="photo" alt=""><form method="dialog"><span id="caption"></span><button>关闭　×</button></form></dialog>
+<script>
+const $ = id => document.getElementById(id)
+$('dusk').addEventListener('click',()=>{
+ const night=document.body.classList.toggle('night')
+ $('dusk').setAttribute('aria-pressed',night)
+ $('dusk').querySelector('span').textContent=night?'日读':'夜读'
+ const cover=$('cover')
+ cover.src=cover.closest('a').href=night?'images/shore-12.webp':'images/shore-02.webp'
+ cover.alt=night?'从桥上望见小镇夜色':'河湾样镇与木桥'
+})
+function bind(group,target,text,deck){
+ const list=Array.from($(group).querySelectorAll('button'))
+ list.forEach((btn,i)=>btn.addEventListener('click',()=>{
+  for(const opt of list)opt.setAttribute('aria-pressed',opt===btn)
+  const img=$(target)
+  img.src=img.closest('a').href='images/'+btn.dataset.img+'.webp'
+  img.alt=btn.dataset.alt
+  $(text).textContent=img.alt+'。点图可放大。'
+  if(deck)Array.from($(deck).children).forEach((page,j)=>{page.hidden=j!==i})
+ }))
+}
+bind('steps','stepImage','stepCaption')
+bind('pages','pageImage','pageCaption','pageCopy')
+function prepareShipping(routes,pop){
+ let current=1,sent=0
+ const mouths=$('mouths'),journeys=[...$('sailed').children],fleet=$('flotilla').querySelectorAll('use')
+ const ports=routes.map((line,i)=>{
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=line.name
+  b.onclick=()=>{current=i;draw()}
+  $('ports').append(b)
+  return b
+ })
+ journeys.forEach((b,i)=>{b.onclick=()=>{sent=i;draw()}})
+ mouths.max=pop
+ mouths.oninput=draw
+ function draw(){
+  const r=routes[current],n=3-sent,people=Number(mouths.value)
+  ports.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+  journeys.forEach((b,i)=>b.setAttribute('aria-pressed',i===sent))
+  fleet.forEach((boat,i)=>boat.classList.toggle('away',i<sent))
+  $('headcount').textContent=people+' 人'
+  $('partnership').textContent='结盟后，'+r.reward+'。'
+  $('cargoTitle').textContent='发往'+r.name
+  $('leftToShip').textContent='余 '+n+' 船共需'
+  $('cargoList').replaceChildren(...r.items.map((name,i)=>{
+   const tr=document.createElement('tr'),label=document.createElement('th')
+   label.scope='row'
+   label.textContent=name
+   tr.append(label)
+   tr.insertCell().textContent=r.units[i]
+   tr.insertCell().textContent=r.units[i]*n
+   return tr
+  }))
+  $('mealFloor').textContent=r.meals
+   ?'下一船装走 '+r.meals+' 餐。发船前全镇至少要有 '+(people+r.meals)+' 餐，才能给 '+people+' 人各留一餐。'
+   :'这条航线不运粮。镇上有 '+people+' 人，备下 '+people*2+' 餐就够每人吃两顿。'
+ }
+ draw()
+}
+function budget(){
+ const {limit,stock,costs,details,routes,pop}={"limit":32,"stock":[84,36,2],"costs":[["堤岸民居",1,20,8,0,32,20,4],["长畦麦田",1,12,4,0,24,16,4],["青杉林场",1,12,6,0,24,18,4],["溪口石场",1,14,5,0,26,17,4],["风帆磨坊",2,26,14,0,38,26,4],["石炉烤坊",2,18,20,0,30,32,4],["河埠货栈",2,26,16,0,38,28,4],["铜脊锻坊",2,22,28,0,34,40,4],["渡口集市",2,28,14,0,40,26,4],["灯下酒馆",3,32,24,3,44,36,7],["沿河哨塔",3,30,26,3,42,38,7],["芳草园",3,24,12,2,36,24,6]],"details":[["鏃犻渶椹荤偣","增设 3 床 · 扩建后 5 床","提供床位，镇民回家休息能更快恢复体力。",9,9,267,320],["农夫","收获 3 麦粒","农夫整地、催熟、收割和补种。雨水与春秋两季影响收成。",11,11,118,189],["林工","采集 8 木料","经营轮伐林，不砍伐玩家的树。夏季生长旺盛。",11,11,164,237],["石工","采集 7 石料 · 隔批伴生铁矿","石料达标后专采铁矿。扩建可使每次出铁翻倍。",9,9,113,145],["磨工","3 麦粒 → 4 面粉","把麦子磨成粉，缩短它与麦田和烤坊之间的路程可节省运力。",11,11,338,407],["面包师","4 面粉 + 1 木料 → 3 面包","烘成耐贮存的面包，一只面包能分成两餐。",11,9,242,284],["鏃犻渶椹荤偣","仓容 +96 · 扩建后 +192","扩充单类库存，脚夫可在这里存取货物。布置在作坊群旁更省路。",11,11,350,409],["铁匠","2 铁矿 + 2 木料 → 5 工具","为大型工程制作工具。稳产后，多余工具会用于加快生产。",11,9,174,211],["掌柜","每轮摊租 2 铜币","接商队委托，购入缺货。派掌柜在市集照看摊位，另收摊租。",11,11,166,242],["厨师","2 面包 + 1 香草 → 2 热餐","热餐提高心情，一锅能分三餐。夜班也有热汤等着。",11,11,402,462],["守望者","值守半径 16 格 · 扩建后 24 格","守望者保护范围内的镇民免受惊吓，主动迎击寻常敌怪，避开苦力怕。",9,9,243,284],["园丁","采收 4 香草 · 提高心情","采香草供酒馆备餐，花圃也令全镇心情舒畅。",11,11,141,192]],"routes":[{"name":"白石驿","reward":"每趟可多带 6 份货物","items":["石料","木料","铜币"],"units":[32,24,9],"meals":0},{"name":"柳湾学舍","reward":"熟练度达 40 后基础工速 +15%","items":["面包","工具","铜币"],"units":[10,4,12],"meals":20},{"name":"青芦药圃","reward":"体力消耗时也能缓解饥饿","items":["香草","热餐","铜币"],"units":[12,6,10],"meals":18}],"pop":24}
+ prepareShipping(routes,pop)
+ const shots=['10-cottage','03-field','11-forest','09-quarry','02-sails','05-bakery','12-store','08-smith','04-market','07-tavern','13-watch','06-garden']
+ const labels=['木料','石料','工具']
+ const qty=costs.map(()=>0),up=qty.slice()
+ let selected=1
+ const rows=labels.map((text,i)=>{
+  const tr=document.createElement('tr'),label=document.createElement('th'),input=document.createElement('input')
+  tr.append(label)
+  label.scope='row'
+  label.textContent=text
+  input.type='number';input.inputMode='numeric';input.min=0;input.max=9999;input.value=stock[i]
+  input.setAttribute('aria-label',text+'库存')
+  tr.insertCell().append(input)
+  const cost=tr.insertCell(),diff=tr.insertCell()
+  $('buyList').append(tr)
+  input.oninput=show
+  input.onchange=()=>{input.value=count(input);show()}
+  return {input,cost,diff}
+ })
+ const count=node=>Math.min(9999,Math.max(0,Math.floor(Number(node.value)||0)))
+ const kinds=costs.map((c,k)=>{
+  const node=document.createElement('button'),sprite=document.createElement('i')
+  node.type='button'
+  sprite.style.backgroundPosition=((k%8)*100/7)+'% '+((Math.floor(k/8)+1)*100/3)+'%'
+  node.append(sprite,c[0])
+  node.onclick=()=>{selected=k;show()}
+  $('catalogue').append(node)
+  return node
+ })
+ const options=[...$('presets').querySelectorAll('button')]
+ function preset(i){
+  qty.fill(0);up.fill(0)
+  const initial=[1,2,3,0,4,5,8,7,0,11,9,6,10]
+  for(const k of initial.slice(0,[4,6,13,0][i]))qty[k]++
+  if(i===2)up[1]=up[2]=1
+  selected=[1,4,2,1][i]
+  options.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+  show()
+ }
+ function change(m,n){
+  qty[selected]+=m
+  up[selected]=Math.min(qty[selected],up[selected]+n)
+  options.forEach(btn=>btn.setAttribute('aria-pressed',false))
+  show()
+ }
+ function show(){
+  const total=qty.reduce((x,y)=>x+y,0),extra=up.reduce((x,y)=>x+y,0)
+  kinds.forEach((btn,i)=>{
+   btn.dataset.count=qty[i]?'×'+qty[i]:''
+   btn.setAttribute('aria-pressed',i===selected)
+   btn.setAttribute('aria-label',costs[i][0]+'，新建'+qty[i]+'处，其中扩建'+up[i]+'处')
+  })
+  $('newCount').value=qty[selected]
+  $('expCount').value=up[selected]
+  $('removeNew').disabled=qty[selected]===0
+  $('addNew').disabled=total>=limit
+  $('removeExp').disabled=up[selected]===0
+  $('addExp').disabled=up[selected]>=qty[selected]
+  const active=costs[selected]
+  $('draftTitle').textContent=active[0]
+  $('stageAdvice').textContent=active[0]+'在'+['','新埠','小村','集镇'][active[1]]+'解锁。升至小村后，在营的一期建筑可扩建一次。'
+  const [job,recipe,desc,x,z,base,expanded]=details[selected]
+  const img='images/'+shots[selected]+'.webp'
+  if($('sample').getAttribute('src')!==img){
+   $('sample').setAttribute('src',img)
+   $('sampleLink').setAttribute('href',img)
+  }
+  $('sample').alt=active[0]+'的二期实景'
+  $('floor').textContent='二期实景　/　占地 '+x+' × '+z+' 格　/　点图放大'
+  $('shopTitle').textContent=active[0]+'　·　'+job
+  $('outputRate').textContent=recipe
+  $('useFor').textContent=desc+' 图纸一期 '+base+' 个部件，二期再增 '+(expanded-base)+' 个。'
+  const price=i=>active.slice(i,i+3).map((n,j)=>n?n+[' 木',' 石',' 工具'][j]:'').filter(Boolean).join(' · ')
+  $('priceNew').textContent=price(2)
+  $('priceExp').textContent=price(5)
+  let short=[]
+  rows.forEach(({input,cost,diff},i)=>{
+   const need=costs.reduce((v,c,k)=>v+qty[k]*c[i+2]+up[k]*c[i+5],0)
+   const delta=count(input)-need
+   cost.textContent=need
+   diff.textContent=delta===0?'正好':(delta>0?'余 ':'缺 ')+Math.abs(delta)
+   diff.classList.toggle('need',delta<0)
+   if(delta<0)short.push(-delta+' '+labels[i])
+  })
+  $('planSummary').textContent=total+' / '+limit+' 处　·　扩建 '+extra+' 处　·　'+Math.min(24,4+qty[0]*3+up[0]*2)+' 张床'
+  const advice=short.length?'还需 '+short.join('、')+'。':'手头的建材够了。'
+  $('nextBatch').textContent=total===0?'点选图纸，再按「+」添加第一处建筑。':advice+
+   (total>=limit?'已达地块上限，可在原址扩建。':short.length&&count(rows[2].input)<Number(rows[2].cost.textContent)?'给锻坊留好铁矿和木料，少接几单工具委托。':qty[4]&&qty[5]?'每烤一批面包还要留一份木料。':'先保留林场、石场和民居的位置。')
+ }
+ options.forEach((btn,i)=>btn.onclick=()=>preset(i))
+ $('initial').onclick=()=>{rows.forEach((r,i)=>r.input.value=stock[i]);show()}
+ $('removeNew').onclick=()=>change(-1,0)
+ $('addNew').onclick=()=>change(1,0)
+ $('removeExp').onclick=()=>change(0,-1)
+ $('addExp').onclick=()=>change(0,1)
+ preset(0)
+ const linked=()=>{
+  const key=location.hash.slice(1)
+  if(['budget','freight','openings'].includes(key))$(key).open=true
+ }
+ window.addEventListener('hashchange',linked)
+ linked()
+}
+budget()
+function estimate(){
+ const n=Number($('batches').value)
+ const stew=Math.floor(3*n/2)
+ const spare=3*n%2
+ $('amount').textContent=n+' 批 · '+(3*n)+' 麦粒'
+ $('gruel').textContent=3*n
+ $('loaves').textContent=6*n
+ $('dinner').textContent=6*stew+spare*2
+ $('cost').textContent='需要 '+n+' 木料、'+stew+' 香草。酒馆做 '+(stew*2)+' 锅热餐'+(spare?'，另余 1 个面包':'')+'。'
+}
+$('batches').addEventListener('input',estimate)
+estimate()
+for(const link of document.querySelectorAll('a.shot')){
+ link.addEventListener('click',e=>{
+  if(!window.HTMLDialogElement||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  $('photo').src=link.href
+  $('photo').alt=$('caption').textContent=link.querySelector('img').alt
+  $('zoom').showModal()
+ })
+}
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom')||e.target===$('photo'))$('zoom').close()})
+function journal(){
+ const {series,orders,ranks}={"series":[{"seconds":10,"level":1,"residents":4,"started":2,"complete":0,"food":26,"wood":60,"stone":26,"coin":10,"loads":0,"direct":0,"orders":0,"ships":0},{"seconds":20,"level":1,"residents":4,"started":4,"complete":1,"food":26,"wood":26,"stone":13,"coin":10,"loads":0,"direct":0,"orders":0,"ships":0},{"seconds":30,"level":1,"residents":4,"started":4,"complete":2,"food":26,"wood":26,"stone":13,"coin":10,"loads":0,"direct":0,"orders":0,"ships":0},{"seconds":40,"level":1,"residents":4,"started":4,"complete":3,"food":26,"wood":26,"stone":13,"coin":10,"loads":0,"direct":0,"orders":0,"ships":0},{"seconds":50,"level":1,"residents":4,"started":4,"complete":3,"food":26,"wood":26,"stone":13,"coin":10,"loads":0,"direct":0,"orders":0,"ships":0},{"seconds":60,"level":1,"residents":4,"started":4,"complete":3,"food":26,"wood":34,"stone":13,"coin":10,"loads":1,"direct":0,"orders":0,"ships":0},{"seconds":70,"level":1,"residents":4,"started":4,"complete":3,"food":29,"wood":34,"stone":13,"coin":10,"loads":2,"direct":0,"orders":0,"ships":0},{"seconds":80,"level":2,"residents":5,"started":5,"complete":4,"food":32,"wood":8,"stone":6,"coin":16,"loads":4,"direct":0,"orders":0,"ships":0},{"seconds":90,"level":2,"residents":7,"started":5,"complete":4,"food":32,"wood":8,"stone":6,"coin":11,"loads":4,"direct":0,"orders":0,"ships":0},{"seconds":100,"level":2,"residents":7,"started":5,"complete":4,"food":32,"wood":8,"stone":6,"coin":11,"loads":4,"direct":0,"orders":0,"ships":0},{"seconds":110,"level":2,"residents":7,"started":5,"complete":4,"food":32,"wood":16,"stone":6,"coin":11,"loads":5,"direct":0,"orders":0,"ships":0},{"seconds":120,"level":2,"residents":7,"started":5,"complete":4,"food":32,"wood":16,"stone":13,"coin":11,"loads":7,"direct":0,"orders":0,"ships":0},{"seconds":130,"level":2,"residents":7,"started":5,"complete":5,"food":23,"wood":16,"stone":13,"coin":11,"loads":9,"direct":0,"orders":0,"ships":0},{"seconds":140,"level":2,"residents":7,"started":5,"complete":5,"food":23,"wood":24,"stone":13,"coin":11,"loads":10,"direct":0,"orders":0,"ships":0},{"seconds":150,"level":2,"residents":7,"started":6,"complete":5,"food":25,"wood":6,"stone":0,"coin":11,"loads":12,"direct":0,"orders":0,"ships":0},{"seconds":160,"level":2,"residents":7,"started":6,"complete":5,"food":25,"wood":6,"stone":0,"coin":11,"loads":12,"direct":0,"orders":0,"ships":0},{"seconds":170,"level":2,"residents":7,"started":6,"complete":5,"food":25,"wood":14,"stone":0,"coin":11,"loads":14,"direct":0,"orders":0,"ships":0},{"seconds":180,"level":3,"residents":7,"started":6,"complete":6,"food":22,"wood":11,"stone":7,"coin":20,"loads":16,"direct":0,"orders":0,"ships":0},{"seconds":190,"level":3,"residents":7,"started":6,"complete":6,"food":22,"wood":11,"stone":7,"coin":20,"loads":19,"direct":0,"orders":0,"ships":0},{"seconds":200,"level":3,"residents":7,"started":6,"complete":6,"food":19,"wood":19,"stone":7,"coin":20,"loads":23,"direct":1,"orders":0,"ships":0},{"seconds":210,"level":3,"residents":7,"started":6,"complete":6,"food":18,"wood":19,"stone":7,"coin":20,"loads":23,"direct":1,"orders":0,"ships":0},{"seconds":220,"level":3,"residents":7,"started":6,"complete":6,"food":20,"wood":19,"stone":14,"coin":20,"loads":25,"direct":1,"orders":0,"ships":0},{"seconds":230,"level":3,"residents":7,"started":6,"complete":6,"food":19,"wood":27,"stone":14,"coin":20,"loads":27,"direct":2,"orders":0,"ships":0},{"seconds":240,"level":3,"residents":7,"started":6,"complete":6,"food":27,"wood":27,"stone":14,"coin":20,"loads":29,"direct":2,"orders":0,"ships":0},{"seconds":250,"level":3,"residents":7,"started":6,"complete":6,"food":32,"wood":27,"stone":14,"coin":20,"loads":30,"direct":2,"orders":0,"ships":0},{"seconds":260,"level":3,"residents":7,"started":7,"complete":6,"food":25,"wood":5,"stone":7,"coin":20,"loads":34,"direct":3,"orders":0,"ships":0},{"seconds":270,"level":3,"residents":7,"started":7,"complete":6,"food":28,"wood":5,"stone":7,"coin":20,"loads":37,"direct":3,"orders":0,"ships":0},{"seconds":280,"level":3,"residents":7,"started":7,"complete":6,"food":28,"wood":5,"stone":7,"coin":20,"loads":38,"direct":3,"orders":0,"ships":0},{"seconds":290,"level":3,"residents":7,"started":7,"complete":6,"food":27,"wood":13,"stone":7,"coin":20,"loads":39,"direct":3,"orders":0,"ships":0},{"seconds":300,"level":3,"residents":7,"started":7,"complete":6,"food":33,"wood":13,"stone":14,"coin":20,"loads":43,"direct":5,"orders":0,"ships":0},{"seconds":310,"level":3,"residents":7,"started":7,"complete":6,"food":33,"wood":21,"stone":14,"coin":20,"loads":44,"direct":5,"orders":0,"ships":0},{"seconds":320,"level":3,"residents":7,"started":7,"complete":7,"food":33,"wood":21,"stone":14,"coin":20,"loads":44,"direct":5,"orders":0,"ships":0},{"seconds":330,"level":3,"residents":7,"started":7,"complete":7,"food":26,"wood":18,"stone":14,"coin":28,"loads":47,"direct":6,"orders":1,"ships":0},{"seconds":340,"level":3,"residents":7,"started":7,"complete":7,"food":32,"wood":18,"stone":14,"coin":28,"loads":50,"direct":6,"orders":1,"ships":0},{"seconds":350,"level":3,"residents":7,"started":7,"complete":7,"food":26,"wood":26,"stone":21,"coin":28,"loads":53,"direct":6,"orders":1,"ships":0},{"seconds":360,"level":3,"residents":7,"started":7,"complete":7,"food":24,"wood":26,"stone":21,"coin":28,"loads":54,"direct":6,"orders":1,"ships":0},{"seconds":370,"level":3,"residents":7,"started":7,"complete":7,"food":24,"wood":26,"stone":21,"coin":28,"loads":55,"direct":7,"orders":1,"ships":0},{"seconds":380,"level":3,"residents":7,"started":8,"complete":7,"food":28,"wood":12,"stone":0,"coin":28,"loads":58,"direct":7,"orders":1,"ships":0},{"seconds":390,"level":3,"residents":7,"started":8,"complete":7,"food":31,"wood":12,"stone":0,"coin":28,"loads":59,"direct":7,"orders":1,"ships":0},{"seconds":400,"level":3,"residents":7,"started":8,"complete":7,"food":31,"wood":12,"stone":0,"coin":28,"loads":60,"direct":8,"orders":1,"ships":0},{"seconds":410,"level":3,"residents":7,"started":8,"complete":7,"food":29,"wood":12,"stone":0,"coin":28,"loads":60,"direct":8,"orders":1,"ships":0},{"seconds":420,"level":3,"residents":7,"started":8,"complete":8,"food":29,"wood":14,"stone":7,"coin":28,"loads":63,"direct":9,"orders":1,"ships":0},{"seconds":430,"level":3,"residents":7,"started":8,"complete":8,"food":28,"wood":14,"stone":14,"coin":28,"loads":67,"direct":9,"orders":1,"ships":0},{"seconds":440,"level":3,"residents":7,"started":8,"complete":8,"food":28,"wood":14,"stone":14,"coin":30,"loads":68,"direct":9,"orders":1,"ships":0},{"seconds":450,"level":3,"residents":7,"started":8,"complete":8,"food":19,"wood":14,"stone":14,"coin":30,"loads":70,"direct":9,"orders":1,"ships":0},{"seconds":460,"level":3,"residents":7,"started":8,"complete":8,"food":31,"wood":11,"stone":14,"coin":30,"loads":73,"direct":10,"orders":1,"ships":0},{"seconds":470,"level":3,"residents":7,"started":8,"complete":8,"food":31,"wood":11,"stone":28,"coin":30,"loads":76,"direct":10,"orders":1,"ships":0},{"seconds":480,"level":3,"residents":7,"started":8,"complete":8,"food":37,"wood":19,"stone":28,"coin":30,"loads":80,"direct":10,"orders":1,"ships":0},{"seconds":490,"level":3,"residents":7,"started":8,"complete":8,"food":37,"wood":19,"stone":35,"coin":30,"loads":81,"direct":10,"orders":1,"ships":0},{"seconds":500,"level":3,"residents":7,"started":8,"complete":8,"food":25,"wood":19,"stone":35,"coin":40,"loads":83,"direct":10,"orders":2,"ships":0},{"seconds":510,"level":3,"residents":7,"started":9,"complete":8,"food":25,"wood":7,"stone":27,"coin":40,"loads":84,"direct":10,"orders":2,"ships":0},{"seconds":520,"level":3,"residents":7,"started":9,"complete":8,"food":25,"wood":7,"stone":27,"coin":40,"loads":86,"direct":11,"orders":2,"ships":0},{"seconds":530,"level":3,"residents":7,"started":9,"complete":8,"food":25,"wood":7,"stone":34,"coin":40,"loads":88,"direct":12,"orders":2,"ships":0},{"seconds":540,"level":3,"residents":7,"started":9,"complete":8,"food":23,"wood":7,"stone":34,"coin":40,"loads":90,"direct":14,"orders":2,"ships":0},{"seconds":550,"level":3,"residents":7,"started":9,"complete":8,"food":35,"wood":7,"stone":34,"coin":40,"loads":91,"direct":14,"orders":2,"ships":0},{"seconds":560,"level":3,"residents":7,"started":9,"complete":8,"food":34,"wood":11,"stone":34,"coin":40,"loads":93,"direct":15,"orders":2,"ships":0},{"seconds":570,"level":3,"residents":7,"started":9,"complete":8,"food":33,"wood":11,"stone":34,"coin":40,"loads":93,"direct":15,"orders":2,"ships":0},{"seconds":580,"level":3,"residents":7,"started":9,"complete":8,"food":33,"wood":8,"stone":34,"coin":40,"loads":95,"direct":16,"orders":2,"ships":0},{"seconds":590,"level":3,"residents":7,"started":9,"complete":8,"food":33,"wood":16,"stone":34,"coin":40,"loads":97,"direct":16,"orders":2,"ships":0},{"seconds":600,"level":3,"residents":7,"started":9,"complete":8,"food":33,"wood":16,"stone":34,"coin":40,"loads":99,"direct":16,"orders":2,"ships":0},{"seconds":610,"level":3,"residents":7,"started":9,"complete":8,"food":36,"wood":16,"stone":34,"coin":40,"loads":100,"direct":16,"orders":2,"ships":0},{"seconds":620,"level":3,"residents":7,"started":10,"complete":8,"food":36,"wood":0,"stone":29,"coin":40,"loads":105,"direct":18,"orders":2,"ships":0},{"seconds":630,"level":3,"residents":9,"started":10,"complete":9,"food":42,"wood":0,"stone":29,"coin":35,"loads":106,"direct":18,"orders":2,"ships":0},{"seconds":640,"level":3,"residents":10,"started":10,"complete":9,"food":42,"wood":0,"stone":29,"coin":34,"loads":107,"direct":18,"orders":2,"ships":0},{"seconds":650,"level":3,"residents":10,"started":10,"complete":10,"food":41,"wood":8,"stone":29,"coin":34,"loads":108,"direct":18,"orders":2,"ships":0},{"seconds":660,"level":3,"residents":10,"started":10,"complete":10,"food":45,"wood":8,"stone":36,"coin":34,"loads":112,"direct":20,"orders":2,"ships":0},{"seconds":670,"level":3,"residents":10,"started":10,"complete":10,"food":43,"wood":8,"stone":36,"coin":34,"loads":112,"direct":20,"orders":2,"ships":0},{"seconds":680,"level":3,"residents":10,"started":10,"complete":10,"food":40,"wood":12,"stone":36,"coin":34,"loads":116,"direct":20,"orders":2,"ships":0},{"seconds":690,"level":3,"residents":10,"started":10,"complete":10,"food":39,"wood":10,"stone":36,"coin":34,"loads":118,"direct":21,"orders":2,"ships":0},{"seconds":700,"level":3,"residents":10,"started":10,"complete":10,"food":47,"wood":10,"stone":43,"coin":34,"loads":124,"direct":22,"orders":2,"ships":0},{"seconds":710,"level":3,"residents":10,"started":10,"complete":10,"food":53,"wood":18,"stone":43,"coin":36,"loads":128,"direct":22,"orders":2,"ships":0},{"seconds":720,"level":3,"residents":10,"started":10,"complete":10,"food":68,"wood":18,"stone":43,"coin":36,"loads":129,"direct":22,"orders":2,"ships":0},{"seconds":730,"level":3,"residents":10,"started":10,"complete":10,"food":74,"wood":0,"stone":34,"coin":36,"loads":134,"direct":22,"orders":2,"ships":0},{"seconds":740,"level":3,"residents":10,"started":10,"complete":10,"food":70,"wood":0,"stone":34,"coin":36,"loads":135,"direct":22,"orders":2,"ships":0},{"seconds":750,"level":3,"residents":10,"started":10,"complete":10,"food":70,"wood":0,"stone":34,"coin":36,"loads":137,"direct":22,"orders":2,"ships":0},{"seconds":760,"level":3,"residents":10,"started":10,"complete":10,"food":76,"wood":8,"stone":41,"coin":36,"loads":142,"direct":23,"orders":2,"ships":0},{"seconds":770,"level":3,"residents":10,"started":10,"complete":10,"food":75,"wood":8,"stone":41,"coin":36,"loads":142,"direct":23,"orders":2,"ships":0},{"seconds":780,"level":3,"residents":10,"started":10,"complete":10,"food":77,"wood":8,"stone":48,"coin":38,"loads":146,"direct":23,"orders":2,"ships":0},{"seconds":790,"level":3,"residents":10,"started":10,"complete":10,"food":81,"wood":16,"stone":48,"coin":38,"loads":149,"direct":23,"orders":2,"ships":0},{"seconds":800,"level":3,"residents":10,"started":10,"complete":10,"food":83,"wood":16,"stone":48,"coin":38,"loads":151,"direct":23,"orders":2,"ships":0},{"seconds":810,"level":3,"residents":10,"started":10,"complete":10,"food":77,"wood":16,"stone":48,"coin":38,"loads":151,"direct":23,"orders":2,"ships":0},{"seconds":820,"level":3,"residents":10,"started":10,"complete":9,"food":78,"wood":0,"stone":30,"coin":38,"loads":156,"direct":24,"orders":2,"ships":0},{"seconds":830,"level":3,"residents":10,"started":10,"complete":9,"food":77,"wood":0,"stone":37,"coin":38,"loads":158,"direct":24,"orders":2,"ships":0},{"seconds":840,"level":3,"residents":10,"started":10,"complete":10,"food":77,"wood":0,"stone":37,"coin":38,"loads":158,"direct":24,"orders":2,"ships":0},{"seconds":850,"level":3,"residents":10,"started":10,"complete":10,"food":79,"wood":0,"stone":37,"coin":40,"loads":161,"direct":24,"orders":2,"ships":0},{"seconds":860,"level":3,"residents":10,"started":10,"complete":10,"food":78,"wood":8,"stone":44,"coin":40,"loads":164,"direct":24,"orders":2,"ships":0},{"seconds":870,"level":3,"residents":10,"started":10,"complete":10,"food":78,"wood":8,"stone":44,"coin":40,"loads":164,"direct":24,"orders":2,"ships":0},{"seconds":880,"level":3,"residents":10,"started":10,"complete":10,"food":81,"wood":16,"stone":44,"coin":40,"loads":166,"direct":24,"orders":2,"ships":0},{"seconds":890,"level":3,"residents":10,"started":10,"complete":10,"food":84,"wood":16,"stone":51,"coin":40,"loads":170,"direct":25,"orders":2,"ships":0},{"seconds":900,"level":3,"residents":10,"started":10,"complete":10,"food":83,"wood":16,"stone":51,"coin":40,"loads":171,"direct":25,"orders":2,"ships":0},{"seconds":910,"level":3,"residents":10,"started":10,"complete":10,"food":82,"wood":24,"stone":51,"coin":40,"loads":172,"direct":25,"orders":2,"ships":0},{"seconds":920,"level":3,"residents":10,"started":10,"complete":10,"food":81,"wood":6,"stone":26,"coin":33,"loads":178,"direct":26,"orders":2,"ships":1},{"seconds":930,"level":3,"residents":10,"started":10,"complete":10,"food":80,"wood":6,"stone":26,"coin":33,"loads":178,"direct":26,"orders":2,"ships":1},{"seconds":940,"level":3,"residents":10,"started":10,"complete":10,"food":79,"wood":4,"stone":26,"coin":33,"loads":180,"direct":26,"orders":2,"ships":1},{"seconds":950,"level":3,"residents":10,"started":10,"complete":10,"food":82,"wood":12,"stone":26,"coin":33,"loads":182,"direct":26,"orders":2,"ships":1},{"seconds":960,"level":3,"residents":10,"started":10,"complete":10,"food":83,"wood":12,"stone":33,"coin":33,"loads":187,"direct":27,"orders":2,"ships":1},{"seconds":970,"level":3,"residents":10,"started":10,"complete":10,"food":83,"wood":20,"stone":33,"coin":33,"loads":189,"direct":27,"orders":2,"ships":1},{"seconds":980,"level":3,"residents":10,"started":10,"complete":10,"food":83,"wood":20,"stone":33,"coin":35,"loads":190,"direct":27,"orders":2,"ships":1},{"seconds":990,"level":3,"residents":10,"started":10,"complete":10,"food":85,"wood":28,"stone":40,"coin":35,"loads":193,"direct":27,"orders":2,"ships":1},{"seconds":1000,"level":3,"residents":10,"started":10,"complete":10,"food":90,"wood":26,"stone":40,"coin":35,"loads":196,"direct":27,"orders":2,"ships":1},{"seconds":1010,"level":3,"residents":10,"started":10,"complete":10,"food":90,"wood":26,"stone":40,"coin":35,"loads":197,"direct":27,"orders":2,"ships":1},{"seconds":1020,"level":3,"residents":10,"started":10,"complete":10,"food":93,"wood":10,"stone":15,"coin":26,"loads":201,"direct":28,"orders":2,"ships":2},{"seconds":1030,"level":3,"residents":10,"started":10,"complete":10,"food":86,"wood":10,"stone":15,"coin":26,"loads":202,"direct":28,"orders":2,"ships":2},{"seconds":1040,"level":3,"residents":10,"started":10,"complete":10,"food":85,"wood":18,"stone":15,"coin":26,"loads":204,"direct":28,"orders":2,"ships":2},{"seconds":1050,"level":3,"residents":10,"started":10,"complete":10,"food":87,"wood":18,"stone":22,"coin":28,"loads":207,"direct":28,"orders":2,"ships":2},{"seconds":1060,"level":3,"residents":10,"started":10,"complete":10,"food":87,"wood":26,"stone":22,"coin":28,"loads":208,"direct":28,"orders":2,"ships":2},{"seconds":1070,"level":3,"residents":10,"started":10,"complete":10,"food":84,"wood":26,"stone":29,"coin":28,"loads":211,"direct":29,"orders":2,"ships":2},{"seconds":1080,"level":3,"residents":10,"started":10,"complete":10,"food":71,"wood":30,"stone":29,"coin":38,"loads":215,"direct":30,"orders":3,"ships":2},{"seconds":1090,"level":3,"residents":10,"started":10,"complete":10,"food":70,"wood":30,"stone":29,"coin":38,"loads":215,"direct":30,"orders":3,"ships":2},{"seconds":1100,"level":3,"residents":10,"started":11,"complete":10,"food":72,"wood":6,"stone":12,"coin":38,"loads":219,"direct":30,"orders":3,"ships":2},{"seconds":1110,"level":3,"residents":10,"started":11,"complete":10,"food":78,"wood":6,"stone":12,"coin":40,"loads":221,"direct":30,"orders":3,"ships":2},{"seconds":1120,"level":3,"residents":10,"started":11,"complete":10,"food":81,"wood":14,"stone":19,"coin":40,"loads":224,"direct":30,"orders":3,"ships":2},{"seconds":1130,"level":3,"residents":10,"started":11,"complete":10,"food":81,"wood":14,"stone":19,"coin":40,"loads":225,"direct":31,"orders":3,"ships":2},{"seconds":1140,"level":3,"residents":10,"started":11,"complete":10,"food":86,"wood":12,"stone":19,"coin":40,"loads":226,"direct":31,"orders":3,"ships":2},{"seconds":1150,"level":3,"residents":10,"started":11,"complete":10,"food":88,"wood":20,"stone":19,"coin":42,"loads":231,"direct":31,"orders":3,"ships":2},{"seconds":1160,"level":3,"residents":10,"started":11,"complete":11,"food":81,"wood":20,"stone":26,"coin":42,"loads":233,"direct":31,"orders":3,"ships":2},{"seconds":1170,"level":3,"residents":10,"started":12,"complete":11,"food":75,"wood":2,"stone":10,"coin":42,"loads":237,"direct":31,"orders":3,"ships":2},{"seconds":1180,"level":3,"residents":10,"started":12,"complete":11,"food":77,"wood":2,"stone":17,"coin":42,"loads":241,"direct":32,"orders":3,"ships":2},{"seconds":1190,"level":3,"residents":10,"started":12,"complete":11,"food":85,"wood":2,"stone":17,"coin":42,"loads":245,"direct":33,"orders":3,"ships":2},{"seconds":1200,"level":3,"residents":10,"started":12,"complete":11,"food":85,"wood":10,"stone":17,"coin":42,"loads":246,"direct":33,"orders":3,"ships":2},{"seconds":1210,"level":3,"residents":10,"started":12,"complete":11,"food":85,"wood":15,"stone":24,"coin":42,"loads":248,"direct":33,"orders":3,"ships":2},{"seconds":1220,"level":3,"residents":10,"started":12,"complete":12,"food":83,"wood":15,"stone":24,"coin":42,"loads":250,"direct":34,"orders":3,"ships":2},{"seconds":1230,"level":3,"residents":10,"started":12,"complete":12,"food":87,"wood":15,"stone":24,"coin":42,"loads":252,"direct":35,"orders":3,"ships":2},{"seconds":1240,"level":3,"residents":10,"started":12,"complete":12,"food":92,"wood":23,"stone":31,"coin":44,"loads":256,"direct":35,"orders":3,"ships":2},{"seconds":1250,"level":3,"residents":10,"started":13,"complete":12,"food":92,"wood":1,"stone":5,"coin":44,"loads":259,"direct":36,"orders":3,"ships":2},{"seconds":1260,"level":3,"residents":10,"started":13,"complete":12,"food":101,"wood":1,"stone":5,"coin":44,"loads":262,"direct":37,"orders":3,"ships":2},{"seconds":1270,"level":3,"residents":10,"started":13,"complete":12,"food":100,"wood":1,"stone":12,"coin":44,"loads":264,"direct":37,"orders":3,"ships":2},{"seconds":1280,"level":3,"residents":10,"started":13,"complete":12,"food":100,"wood":9,"stone":12,"coin":44,"loads":266,"direct":37,"orders":3,"ships":2},{"seconds":1290,"level":3,"residents":10,"started":13,"complete":12,"food":102,"wood":5,"stone":12,"coin":44,"loads":269,"direct":38,"orders":3,"ships":2},{"seconds":1300,"level":3,"residents":10,"started":13,"complete":12,"food":102,"wood":11,"stone":12,"coin":44,"loads":271,"direct":38,"orders":3,"ships":2},{"seconds":1310,"level":3,"residents":10,"started":13,"complete":13,"food":107,"wood":11,"stone":3,"coin":52,"loads":275,"direct":39,"orders":4,"ships":2},{"seconds":1320,"level":3,"residents":10,"started":13,"complete":13,"food":100,"wood":19,"stone":3,"coin":54,"loads":279,"direct":39,"orders":4,"ships":2},{"seconds":1330,"level":3,"residents":10,"started":13,"complete":13,"food":112,"wood":19,"stone":3,"coin":54,"loads":282,"direct":39,"orders":4,"ships":2},{"seconds":1340,"level":3,"residents":10,"started":13,"complete":13,"food":111,"wood":27,"stone":10,"coin":54,"loads":284,"direct":39,"orders":4,"ships":2},{"seconds":1350,"level":3,"residents":10,"started":13,"complete":13,"food":113,"wood":27,"stone":10,"coin":54,"loads":287,"direct":39,"orders":4,"ships":2},{"seconds":1360,"level":3,"residents":10,"started":13,"complete":13,"food":114,"wood":27,"stone":17,"coin":54,"loads":290,"direct":40,"orders":4,"ships":2},{"seconds":1370,"level":3,"residents":10,"started":13,"complete":13,"food":113,"wood":33,"stone":17,"coin":54,"loads":294,"direct":41,"orders":4,"ships":2},{"seconds":1380,"level":3,"residents":10,"started":13,"complete":13,"food":113,"wood":33,"stone":17,"coin":54,"loads":297,"direct":41,"orders":4,"ships":2},{"seconds":1390,"level":3,"residents":10,"started":13,"complete":13,"food":112,"wood":41,"stone":17,"coin":56,"loads":299,"direct":41,"orders":4,"ships":2},{"seconds":1400,"level":3,"residents":10,"started":13,"complete":13,"food":124,"wood":41,"stone":24,"coin":56,"loads":303,"direct":41,"orders":4,"ships":2},{"seconds":1410,"level":3,"residents":10,"started":13,"complete":13,"food":127,"wood":41,"stone":24,"coin":56,"loads":306,"direct":41,"orders":4,"ships":2},{"seconds":1420,"level":3,"residents":10,"started":13,"complete":13,"food":126,"wood":41,"stone":31,"coin":56,"loads":308,"direct":42,"orders":4,"ships":2},{"seconds":1430,"level":3,"residents":10,"started":13,"complete":13,"food":125,"wood":47,"stone":31,"coin":56,"loads":311,"direct":42,"orders":4,"ships":2},{"seconds":1440,"level":3,"residents":10,"started":13,"complete":13,"food":131,"wood":47,"stone":15,"coin":89,"loads":315,"direct":42,"orders":7,"ships":2},{"seconds":1450,"level":3,"residents":10,"started":13,"complete":13,"food":136,"wood":47,"stone":22,"coin":91,"loads":318,"direct":42,"orders":7,"ships":2},{"seconds":1460,"level":3,"residents":10,"started":13,"complete":13,"food":136,"wood":55,"stone":22,"coin":91,"loads":320,"direct":42,"orders":7,"ships":2},{"seconds":1470,"level":3,"residents":10,"started":13,"complete":13,"food":139,"wood":55,"stone":22,"coin":91,"loads":322,"direct":42,"orders":7,"ships":2},{"seconds":1480,"level":3,"residents":10,"started":13,"complete":13,"food":144,"wood":63,"stone":29,"coin":91,"loads":326,"direct":43,"orders":7,"ships":2},{"seconds":1490,"level":3,"residents":10,"started":13,"complete":13,"food":143,"wood":63,"stone":29,"coin":91,"loads":327,"direct":43,"orders":7,"ships":2},{"seconds":1500,"level":3,"residents":10,"started":13,"complete":13,"food":141,"wood":63,"stone":29,"coin":91,"loads":329,"direct":44,"orders":7,"ships":2},{"seconds":1510,"level":4,"residents":10,"started":13,"complete":13,"food":146,"wood":47,"stone":4,"coin":94,"loads":333,"direct":44,"orders":7,"ships":3}],"orders":[[5,1,-7,-7,0],[10,2,7,-7,0],[15,3,7,7,2],[20,0,-7,7,2],[80,4,-19,-7,3],[150,5,-19,7,3],[255,8,7,-19,0],[380,7,19,7,1],[505,0,7,19,2],[615,11,-7,-19,0],[1100,9,-19,-19,3],[1165,6,-7,19,2],[1250,10,19,-7,1]],"ranks":[1,76,176,1501]}
+ const plots=['民居','麦田','林场','石场','磨坊','烤坊','货栈','锻坊','集市','酒馆','哨塔','芳草园']
+ const why=[
+  '第一座民居增加三张床。先补上磨坊、烤坊的工人，再为下一批新住民准备床位。',
+  '把田门朝向通往桌子的小路。收割后要有人来取货，工坊货架上的小麦还不能分给全镇。',
+  '木料既用来盖房，也要留给炉火。往下规划磨坊和烤坊，合计需预留四十四份木料。',
+  '石场为施工供应石料，也出产铁矿。别把铁矿都交给商队，锻坊还等着开炉。',
+  '磨坊紧挨着麦田，磨出的面粉也能直送给烤坊。先照看仓里的口粮，再考虑把余粮都磨成粉。',
+  '烤炉朝向内街，方便另一边的脚夫取货。烤坊在等料时，从面粉和木料两个货架查起。',
+  '货栈提供取货点，也扩充每种物资的仓容。把它安排在作坊多的地方，减少脚夫折返。',
+  '工具要留给扩建。交付工具订单前，先核对两座待扩建的工坊还差多少。',
+  '这里签的是白石驿。备好装船的货，再留人营业。签约后累计发满三船，才能增加每趟运量。',
+  '等香草和面包都能稳定供给，再为晚归的人备一锅热餐。',
+  '哨塔的值守有范围。看看哪条街道照明最弱，给守望者挑一个离那里近的位置。',
+  '先种香草，再开酒馆。刚落成的花园还能帮大家保持好心情。'
+ ]
+ const stages=['新埠','小村','集镇','丰裕之城']
+ const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+ const peak=Math.max(...series.map(v=>v.food))
+ const x=i=>600*i/(series.length-1)
+ const points=series.map((v,i)=>x(i).toFixed(2)+','+(100-96*v.food/peak).toFixed(2)).join(' L')
+ $('wash').setAttribute('d','M0,100 L'+points+' L600,100 Z')
+ $('remaining').setAttribute('d','M'+points)
+ const slider=$('moment')
+ slider.max=series.length-1
+ function jump(seconds,choice=-1,dispatch=-1){
+  slider.value=Math.max(0,Math.ceil(seconds/10)-1)
+  display(choice,dispatch)
+ }
+ function display(choice,dispatch=-1){
+  const i=Number(slider.value)
+  const v=series[i]
+  for(const k of ['residents','complete','stone','loads','direct','orders','ships'])$(k).textContent=v[k]
+  $('timber').textContent=v.wood
+  $('clock').textContent=clock(v.seconds)
+  $('count').textContent='可用 '+v.food+' 餐'
+  $('stage').textContent=stages[v.level-1]
+  slider.setAttribute('aria-valuetext',Math.floor(v.seconds/60)+'分'+(v.seconds%60)+'秒，'+stages[v.level-1]+'，可用'+v.food+'餐，镇民'+v.residents+'人')
+  for(const k of ['x1','x2'])$('marker').setAttribute(k,x(i))
+  const target=choice>=0?choice:v.started-1
+  for(let j=0;j<lands.length;j++){
+   lands[j].classList.toggle('future',j>=v.started)
+   lands[j].setAttribute('aria-pressed',j===target)
+  }
+  for(let j=0;j<steps.length;j++)steps[j].setAttribute('aria-pressed',j===v.level-1)
+  for(let j=0;j<boats.length;j++)boats[j].setAttribute('aria-pressed',j===dispatch)
+  if(dispatch>=0){
+   const prev=series[i-1],delta=n=>n>0?'+'+n:String(n)
+   $('selectedSite').textContent='白石驿　·　第 '+(dispatch+1)+' 船已发'
+   $('spot').textContent='过去十秒　木料 '+delta(v.wood-prev.wood)+'　石料 '+delta(v.stone-prev.stone)+'　铜币 '+delta(v.coin-prev.coin)
+   $('explain').textContent=[
+    '每船要 32 石料、24 木料和 9 铜币。这里显示的是十秒内的总变化，工地支出和脚夫送货也会记入。',
+    '下一船至少还要等 90 秒。让掌柜完成一次营业，再查看扣除留存后的可用货物够不够。',
+    '白石驿盟约生效。今后每趟能多运 6 份。可以把脚夫调去别的工坊，也可以接着签下一条航线。'
+   ][dispatch]
+   return
+  }
+  const [s,k,a,b,turn]=orders[target]
+  $('selectedSite').textContent='第 '+(target+1)+' 处　'+plots[k]+'　·　'+clock(s)+' 下单'
+  $('spot').textContent='从桌子向'+(a>0?'东':'西')+Math.abs(a)+' 格、向'+(b>0?'南':'北')+Math.abs(b)+' 格，门朝'+'南西北东'[turn]+'。'
+  $('explain').textContent=k===0&&target>3?'第二座民居为十人规模备足床位。扩建民居也能增加床位，节省一块地。':why[k]
+ }
+ const lands=orders.map(([s,k,a,b],i)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.setAttribute('aria-label','第'+(i+1)+'处'+plots[k]+'，'+clock(s)+'下单')
+  btn.style.left=(50+a*2)+'%'
+  btn.style.top=(50+b*2)+'%'
+  const tile=document.createElement('i')
+  tile.style.backgroundPosition=((k%8)*100/7)+'% '+((Math.floor(k/8)+1)*100/3)+'%'
+  btn.append(tile,(i+1)+' '+plots[k])
+  btn.addEventListener('click',()=>jump(s,i))
+  $('plats').append(btn)
+  return btn
+ })
+ const steps=ranks.map((s,i)=>{
+  const btn=document.createElement('button'),time=document.createElement('span')
+  btn.type='button'
+  time.textContent=clock(s)
+  btn.append(stages[i],time)
+  btn.addEventListener('click',()=>jump(s))
+  $('ranks').append(btn)
+  return btn
+ })
+ const boats=['首船','第二船','第三船'].map((title,j)=>{
+  const market=orders.findIndex(order=>order[1]===8)
+  const when=series.find(v=>v.ships===j+1).seconds
+  const btn=document.createElement('button'),time=document.createElement('span')
+  btn.type='button'
+  time.textContent=clock(when)
+  btn.append(title,time)
+  btn.addEventListener('click',()=>jump(when,market,j))
+  $('boats').append(btn)
+  return btn
+ })
+ slider.addEventListener('input',()=>display(-1))
+ jump(ranks[3])
+}
+journal()
+</script>
+</body>
+</html>
